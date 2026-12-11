@@ -5,6 +5,11 @@ on:
     branches:
       - main
 
+env:
+  MONGO_URI : mongodb+srv://dakshithas2025cse_db_user:d314314ml@cluster0.dwq3mrc.mongodb.net/PulseworkAI
+  JWT_SECRET : pulsework-dev-jwt-secret-change-in-production-9f4c2a8e1b
+
+
 jobs:
   backend-test:
     runs-on: ubuntu-latest
@@ -26,4 +31,4 @@ jobs:
           run: npm ci
 
         - name: Run the test
-          run: npm test
+          run: npm test 
