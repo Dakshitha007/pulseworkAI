@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand ./src/test/sum.test.js ./src/test/tasks/task.test.js && node --test --test-concurrency=1 ./test/attachments.test.js ./test/workspacePermissions.test.js",
-    "dev": "node --watch src/server.js",
+    "dev": "node --watch-path=src --watch src/server.js",
     "start": "node src/server.js"
   },
   "keywords": [],

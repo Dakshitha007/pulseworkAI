@@ -123,6 +123,8 @@ app.use(
 // --------------------------------------------------
 // DATABASE CONNECTION AND SERVER START
 // --------------------------------------------------
+console.log("Mongo URI:", process.env.MONGO_URI);
+console.log("PORT:", process.env.PORT);
 
 mongoose.connect(MONGO_URI)
 
@@ -139,12 +141,15 @@ mongoose.connect(MONGO_URI)
     })
 
     .catch((error) => {
+    console.error("===== FULL MONGOOSE ERROR =====");
+    console.error(error);
+    console.error("===== ERROR MESSAGE =====");
+    console.error(error.message);
 
-        logger.error(
-            "Could not start the application:",
-            error.message
-        );
-
-        process.exit(1);
-
+    logger.error("Could not start the application", {
+        error: error.message,
+        stack: error.stack,
     });
+
+    process.exit(1);
+});

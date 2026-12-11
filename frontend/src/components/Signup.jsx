@@ -1,8 +1,7 @@
 import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-const AUTH_API_URL = "http://localhost:3000/api/auth";
+import { API_URL } from "../api";
 
 const Signup = () => {
   const [name, setName] = useState("");
@@ -18,7 +17,7 @@ const Signup = () => {
     setError("");
 
     axios
-      .post(`${AUTH_API_URL}/signup`, {
+      .post(`${API_URL}/api/auth/signup`, {
         name: name.trim(),
         email: email.trim(),
         password,
