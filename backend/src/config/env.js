@@ -1,16 +1,13 @@
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import dotenv from "dotenv";
 
 const envPath = fileURLToPath(new URL("../../.env", import.meta.url));
 
-try {
-    if (!existsSync(envPath)) {
-        throw new Error(`Environment file not found: ${envPath}`);
-    }
-
-    process.loadEnvFile(envPath);
-} catch (err) {
-    throw new Error(`Failed to load environment configuration: ${err.message}`, {
-        cause: err,
-    });
+if (existsSync(envPath)) {
+    dotenv.config({ path: envPath });
+    console.log(`Loaded environment variables from ${envPath}`);
+} else {
+    dotenv.config(); // Uses process.env (Render environment variables)
+    console.log("No .env file found. Using environment variables provided by the host.");
 }
